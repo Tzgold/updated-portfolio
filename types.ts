@@ -1,9 +1,3 @@
-
-export interface SocialLink {
-  icon: string;
-  href: string;
-}
-
 export interface CreativityItem {
   title: string;
   description: string;
@@ -14,10 +8,13 @@ export interface ProjectItem {
   title: string;
   description: string;
   image?: string;
-  logo?: string; // If it's an SVG or Icon
+  shots?: string[];
+  logo?: string;
   linkLive?: string;
   linkSource?: string;
+  sourceLabel?: string;
   technologies?: string[];
+  fit?: 'cover' | 'contain';
 }
 
 export interface TimelineItem {
