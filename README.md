@@ -24,20 +24,14 @@ npm install
 yarn
 ```
 
-2. Add environment variables (if required)
-- If your app needs API keys, create `.env.local` and add keys, e.g.:
-```env
-GEMINI_API_KEY=your_api_key_here
-```
-
-3. Run development server
+2. Run development server
 ```bash
 npm run dev
 # or
 yarn dev
 ```
 
-Open http://localhost:3000 (or the port printed by your dev server).
+Open http://localhost:3001 (or the port printed by your dev server).
 
 ## Build & Deploy
 
