@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BIO,
   PROJECTS,
@@ -25,7 +25,112 @@ const NAV = [
 
 const FOOTER_LINE = 'Made with';
 
+const CRITICAL_ASSETS = [
+  '/images/timber.webp',
+  '/images/dust.webp',
+  '/images/rail.webp',
+  '/images/wood-tab.webp',
+  '/images/wood-sign.webp',
+  '/images/parchment-0.webp',
+  '/images/parchment-1.webp',
+  '/images/parchment-2.webp',
+  '/images/patina.webp',
+  '/images/steel-head.png',
+  '/images/crumpled.jpg',
+  '/images/profile3.jpg',
+  '/images/pripple.png',
+  '/images/glyyd.png',
+  '/images/wozena.png',
+  '/images/EXLP.jpg'
+];
+
+function loadImage(src: string) {
+  return new Promise<void>((resolve) => {
+    const image = new Image();
+    image.onload = () => resolve();
+    image.onerror = () => resolve();
+    image.src = src;
+  });
+}
+
+function finishBoot() {
+  document.body.classList.add('is-ready', 'pin-ready', 'board-in');
+  const boot = document.getElementById('boot');
+  boot?.classList.add('is-done');
+  window.setTimeout(() => boot?.remove(), 420);
+  window.setTimeout(() => document.body.classList.add('nav-ready'), 520);
+  window.setTimeout(() => document.body.classList.remove('board-in'), 1100);
+}
+
 const App: React.FC = () => {
+  const [boardReady, setBoardReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const started = Date.now();
+    const ready = Promise.all([
+      document.fonts?.ready ?? Promise.resolve(),
+      ...CRITICAL_ASSETS.map(loadImage)
+    ]);
+    const timeout = new Promise<void>((resolve) => {
+      window.setTimeout(resolve, 4200);
+    });
+
+    Promise.race([ready, timeout]).then(async () => {
+      const wait = Math.max(0, 700 - (Date.now() - started));
+      await new Promise((resolve) => window.setTimeout(resolve, wait));
+      if (!cancelled) {
+        finishBoot();
+        setBoardReady(true);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!boardReady) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sheets = [...document.querySelectorAll<HTMLElement>('.paper-sheet')];
+    const signs = [...document.querySelectorAll<HTMLElement>('.wood-sign')];
+    const pin = (node: HTMLElement) => node.classList.add('is-pinned');
+
+    if (reduce) {
+      sheets.forEach(pin);
+      signs.forEach(pin);
+      return;
+    }
+
+    const hero = document.querySelector<HTMLElement>('.about-sheet');
+    const heroTimer = window.setTimeout(() => {
+      if (hero) pin(hero);
+    }, 980);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          pin(entry.target as HTMLElement);
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }
+    );
+
+    sheets.forEach((sheet) => {
+      if (sheet !== hero) observer.observe(sheet);
+    });
+    signs.forEach((sign) => observer.observe(sign));
+
+    return () => {
+      window.clearTimeout(heroTimer);
+      observer.disconnect();
+    };
+  }, [boardReady]);
+
   return (
     <div className="scrapbook">
       <svg className="fold-filter" aria-hidden="true" focusable="false">

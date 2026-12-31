@@ -5,11 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tequam Zework — Creative Portfolio</title>
     <meta name="description" content="Tequam Zework is a full-stack developer building web, mobile, and AI products." />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/images/timber.webp" as="image" />
+    <link rel="preload" href="/images/rail.webp" as="image" />
+    <link rel="preload" href="/images/parchment-0.webp" as="image" />
+    <link rel="preload" href="/images/steel-head.png" as="image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Caveat:wght@600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      html, body { margin: 0; background: #2a180c; }
+      #root { opacity: 0; }
+      body.is-ready #root { opacity: 1; transition: opacity .45s ease; }
+      .boot {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, #160c04aa, transparent 23% 77%, #160c04aa),
+          url("/images/timber.webp") center top / 1680px auto repeat,
+          #2a180c;
+        transition: opacity .4s ease;
+      }
+      .boot.is-done { opacity: 0; pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .boot, body.is-ready #root { transition: none; }
+      }
+    </style>
   </head>
   <body>
+    <div id="boot" class="boot" role="status" aria-live="polite" aria-label="Loading the portfolio"></div>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

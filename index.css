@@ -1169,6 +1169,140 @@ textarea {
   }
 }
 
+body.board-in .tape-nav {
+  animation: board-rail .78s cubic-bezier(.16,1,.3,1) both;
+}
+
+body.pin-ready:not(.nav-ready) .tape-nav a,
+body.pin-ready:not(.nav-ready) .tape-nav::before,
+body.pin-ready:not(.nav-ready) .tape-nav::after {
+  opacity: 0;
+}
+
+body.nav-ready .tape-nav a {
+  animation: tab-settle .55s cubic-bezier(.16,1,.3,1) both;
+}
+body.nav-ready .tape-nav a:nth-child(1) { animation-delay: .02s; }
+body.nav-ready .tape-nav a:nth-child(2) { animation-delay: .07s; }
+body.nav-ready .tape-nav a:nth-child(3) { animation-delay: .12s; }
+body.nav-ready .tape-nav a:nth-child(4) { animation-delay: .17s; }
+body.nav-ready .tape-nav a:nth-child(5) { animation-delay: .22s; }
+body.nav-ready .tape-nav a:nth-child(6) { animation-delay: .27s; }
+body.nav-ready .tape-nav::before,
+body.nav-ready .tape-nav::after {
+  animation: stud-hit .4s .18s cubic-bezier(.16,1,.3,1) both;
+}
+
+body.pin-ready .paper-sheet:not(.is-pinned),
+body.pin-ready .wood-sign:not(.is-pinned) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.pin-ready .paper-sheet.is-pinned {
+  animation: sheet-nail .92s cubic-bezier(.16,1,.3,1) both;
+}
+
+body.pin-ready .paper-slip.is-pinned:nth-child(2),
+body.pin-ready .project-scrap.is-pinned:nth-child(2) { animation-delay: .1s; }
+body.pin-ready .paper-slip.is-pinned:nth-child(3),
+body.pin-ready .project-scrap.is-pinned:nth-child(3) { animation-delay: .18s; }
+body.pin-ready .paper-slip.is-pinned:nth-child(4),
+body.pin-ready .project-scrap.is-pinned:nth-child(4) { animation-delay: .26s; }
+body.pin-ready .paper-slip.is-pinned:nth-child(5),
+body.pin-ready .project-scrap.is-pinned:nth-child(5) { animation-delay: .34s; }
+
+body.pin-ready .paper-sheet:not(.is-pinned) .nail,
+body.pin-ready .wood-sign:not(.is-pinned)::before,
+body.pin-ready .wood-sign:not(.is-pinned)::after {
+  opacity: 0;
+}
+
+body.pin-ready .paper-sheet.is-pinned .nail:nth-child(1) {
+  animation: nail-hit .46s .34s cubic-bezier(.16,1,.3,1) both;
+}
+body.pin-ready .paper-sheet.is-pinned .nail:nth-child(2) {
+  animation: nail-hit-side .46s .44s cubic-bezier(.16,1,.3,1) both;
+}
+body.pin-ready .paper-sheet.is-pinned .nail:nth-child(3) {
+  animation: nail-hit-low .46s .54s cubic-bezier(.16,1,.3,1) both;
+}
+
+body.pin-ready .wood-sign.is-pinned {
+  animation: sign-nail .72s cubic-bezier(.16,1,.3,1) both;
+}
+body.pin-ready .wood-sign.is-pinned::before,
+body.pin-ready .wood-sign.is-pinned::after {
+  animation: stud-hit .4s .3s cubic-bezier(.16,1,.3,1) both;
+}
+
+body.pin-ready .about-sheet:not(.is-pinned) .polaroid,
+body.pin-ready .about-sheet:not(.is-pinned) .about-makes,
+body.pin-ready .about-sheet:not(.is-pinned) .about-projects {
+  opacity: 0;
+}
+
+body.pin-ready .about-sheet.is-pinned .polaroid.is-swinging {
+  animation: hangSwing 1.05s .58s ease-out both;
+}
+body.pin-ready .about-sheet.is-pinned .about-makes {
+  animation: ink-rise .55s .82s cubic-bezier(.16,1,.3,1) both;
+}
+body.pin-ready .about-sheet.is-pinned .about-projects {
+  animation: ink-rise .6s .96s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes board-rail {
+  from { transform: translateY(-108%); }
+  to { transform: none; }
+}
+
+@keyframes tab-settle {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes sheet-nail {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) rotate(calc(var(--tilt, 0deg) + 2.2deg)) scale(.988);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--tilt, 0deg));
+  }
+}
+
+@keyframes sign-nail {
+  0% { opacity: 0; transform: translateY(-16px) rotate(-2.6deg); }
+  100% { opacity: 1; transform: rotate(-1deg); }
+}
+
+@keyframes nail-hit {
+  0% { opacity: 0; transform: translateY(-14px) scale(1.12); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes nail-hit-side {
+  0% { opacity: 0; transform: translateY(-14px) rotate(37deg) scale(1.08); }
+  100% { opacity: 1; transform: rotate(37deg) scale(.9); }
+}
+
+@keyframes nail-hit-low {
+  0% { opacity: 0; transform: translateY(-14px) scale(1.08); }
+  100% { opacity: 1; transform: scale(.84); }
+}
+
+@keyframes stud-hit {
+  0% { opacity: 0; transform: translateY(-10px) scale(1.12); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes ink-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1183,5 +1317,18 @@ textarea {
     opacity: 1;
     transform: none;
     filter: none;
+  }
+
+  body.pin-ready .paper-sheet,
+  body.pin-ready .wood-sign,
+  body.pin-ready .paper-sheet .nail,
+  body.pin-ready .about-sheet .polaroid,
+  body.pin-ready .about-sheet .about-makes,
+  body.pin-ready .about-sheet .about-projects,
+  body.pin-ready .tape-nav a,
+  body.pin-ready .tape-nav::before,
+  body.pin-ready .tape-nav::after {
+    opacity: 1;
+    pointer-events: auto;
   }
 }
